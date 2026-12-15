@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday, Bajie!</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;500;600;700;800&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="pinGate" class="pin-gate" role="dialog" aria-modal="true" aria-labelledby="pinTitle">
+  <div class="pin-card">
+    <div class="pin-flower">✿　♡　✦</div>
+    <span class="eyebrow">A little surprise is waiting</span>
+    <h1 id="pinTitle">For the<br><em>Precious Angel</em></h1>
+    <p>Enter the PIN to open your birthday book.</p>
+    <label for="pinInput">Your secret PIN</label>
+    <input id="pinInput" type="password" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="••••">
+    <p class="pin-hint">Hint: Your birthday date and month (DDMM).</p>
+    <p id="pinError" class="pin-error" aria-live="polite"></p>
+    <button id="unlockButton" class="primary">Open my birthday book　→</button>
+  </div>
+</div>
+
+<div class="confetti-bg" aria-hidden="true"></div>
+<header class="topbar">
+  <div class="brand">♡ A little book of you</div>
+  <div class="page-count" id="pageCount">01 / 10</div>
+</header>
+
+<main>
+  <section class="screen active hero" data-page="1">
+    <div class="hero-copy">
+      <span class="eyebrow">A day made for celebrating you</span>
+      <h1>Happiest<br><em>Birthday!</em></h1>
+      <p class="hero-name">To my one and only <strong>Bajie</strong> ✨</p>
+      <p class="intro">A little collection of memories, laughter, love and all the wonderful things that make you <i>you</i>.</p>
+      <button class="primary" data-next>Open your birthday story <span>→</span></button>
+    </div>
+    <div class="hero-photo photo-frame">
+      <img src="images/01-cover.jpg" alt="Birthday girl" onerror="imageFallback(this,'Add your favourite birthday photo here')">
+      <span class="sticker sticker-one">birthday<br>queen ♕</span>
+      <span class="sticker sticker-two">so loved!</span>
+    </div>
+    <div class="floating flower">✿</div><div class="floating star">✦</div>
+  </section>
+
+  <section class="screen memory-page theme-peach" data-page="2">
+    <div class="section-heading"><span class="eyebrow">Chapter 01 · The beginning</span><h2>School & college days</h2><p>Four little windows into the stories that made you.</p></div>
+    <div class="memory-layout">
+      <div class="collage collage-four">
+        <button class="photo-tile tile-a" data-story="school"><img src="images/02-school-1.jpg" alt="School memory" onerror="imageFallback(this,'School days')"></button>
+        <button class="photo-tile tile-b" data-story="school"><img src="images/03-school-2.jpg" alt="School memory" onerror="imageFallback(this,'Best friends')"></button>
+        <button class="photo-tile tile-c" data-story="school"><img src="images/04-college-1.jpg" alt="College memory" onerror="imageFallback(this,'College life')"></button>
+        <button class="photo-tile tile-d" data-story="school"><img src="images/05-college-2.jpg" alt="College memory" onerror="imageFallback(this,'Unforgettable days')"></button>
+      </div>
+      <div class="story-panel"><span class="mini-label">Tap any photo ✨</span><h3 id="storyTitle">The days of uniforms, friends & dreams</h3><p id="storyText">From school corridors to college adventures, every chapter gave you memories, friendships and lessons to carry forever. The laughter, the little dramas, the last-minute plans and the dreams you were building — they all helped shape the amazing woman you are today.</p><div class="tap-hint">Choose any photo to open the memory ↗</div></div>
+    </div>
+  </section>
+
+  <section class="screen memory-page theme-lilac" data-page="3">
+    <div class="section-heading"><span class="eyebrow">Chapter 02 · A new chapter</span><h2>Before the wedding bells</h2><p>The days, people and moments that came before forever.</p></div>
+    <div class="memory-layout">
+      <div class="collage collage-four">
+        <button class="photo-tile tile-a" data-story="before"><img src="images/06-before-1.jpg" alt="Before marriage memory" onerror="imageFallback(this,'Your happy days')"></button>
+        <button class="photo-tile tile-b" data-story="before"><img src="images/07-before-2.jpg" alt="Before marriage memory" onerror="imageFallback(this,'Little adventures')"></button>
+        <button class="photo-tile tile-c" data-story="before"><img src="images/08-before-3.jpg" alt="Before marriage memory" onerror="imageFallback(this,'Family moments')"></button>
+        <button class="photo-tile tile-d" data-story="before"><img src="images/09-before-4.jpg" alt="Before marriage memory" onerror="imageFallback(this,'The good old days')"></button>
+      </div>
+      <div class="story-panel"><span class="mini-label">Tap any photo ✨</span><h3 id="storyTitle">The beautiful days before forever</h3><p id="storyText">Before marriage, there were so many little moments that made life special — family time, friendships, laughter and dreams for what was ahead. Those days are a beautiful part of your story, and every memory deserves a place in this little book.</p><div class="tap-hint">Choose any photo to open the memory ↗</div></div>
+    </div>
+  </section>
+
+  <section class="screen memory-page theme-blue" data-page="4">
+    <div class="section-heading"><span class="eyebrow">Chapter 03 · Together</span><h2>Marriage & a new journey</h2><p>A partnership, a home and a lifetime of little moments.</p></div>
+    <div class="memory-layout">
+      <div class="collage collage-four">
+        <button class="photo-tile tile-a" data-story="marriage"><img src="images/10-marriage-1.jpg" alt="Wedding memory" onerror="imageFallback(this,'Wedding day')"></button>
+        <button class="photo-tile tile-b" data-story="marriage"><img src="images/11-marriage-2.jpg" alt="Wedding memory" onerror="imageFallback(this,'Celebration')"></button>
+        <button class="photo-tile tile-c" data-story="marriage"><img src="images/12-marriage-3.jpg" alt="Marriage memory" onerror="imageFallback(this,'Together')"></button>
+        <button class="photo-tile tile-d" data-story="marriage"><img src="images/13-marriage-4.jpg" alt="Marriage memory" onerror="imageFallback(this,'A new beginning')"></button>
+      </div>
+      <div class="story-panel"><span class="mini-label">Tap any photo ✨</span><h3 id="storyTitle">A lovely new beginning</h3><p id="storyText">Marriage brought a new chapter filled with shared dreams, new responsibilities and countless memories. Through every ordinary day and every special occasion, you keep adding your own colour to the story — one filled with love, patience and togetherness.</p><div class="tap-hint">Choose any photo to open the memory ↗</div></div>
+    </div>
+  </section>
+
+  <section class="screen memory-page theme-green" data-page="5">
+    <div class="section-heading"><span class="eyebrow">Chapter 04 · The biggest love</span><h2>Becoming a mother</h2><p>A love so big, it changes everything.</p></div>
+    <div class="memory-layout">
+      <div class="collage collage-four">
+        <button class="photo-tile tile-a" data-story="mother"><img src="images/14-mother-1.jpg" alt="Motherhood memory" onerror="imageFallback(this,'A precious moment')"></button>
+        <button class="photo-tile tile-b" data-story="mother"><img src="images/15-mother-2.jpg" alt="Motherhood memory" onerror="imageFallback(this,'Little hands')"></button>
+        <button class="photo-tile tile-c" data-story="mother"><img src="images/16-mother-3.jpg" alt="Motherhood memory" onerror="imageFallback(this,'Big love')"></button>
+        <button class="photo-tile tile-d" data-story="mother"><img src="images/17-mother-4.jpg" alt="Motherhood memory" onerror="imageFallback(this,'Beautiful bond')"></button>
+      </div>
+      <div class="story-panel"><span class="mini-label">Tap any photo ✨</span><h3 id="storyTitle">A whole new meaning to love</h3><p id="storyText">Then came the beautiful journey of motherhood. You welcomed a little life and discovered a strength and love beyond words. The care, the sleepless nights, the tiny milestones and the endless hugs — every part shows what a wonderful mother you are.</p><div class="tap-hint">Choose any photo to open the memory ↗</div></div>
+    </div>
+  </section>
+
+  <section class="screen strength-page theme-yellow" data-page="6">
+    <div class="strength-art"><div class="sunburst">✹</div><div class="strength-photo photo-frame"><img src="images/18-strong.jpg" alt="A photo of Bajie" onerror="imageFallback(this,'Beautifully strong')"></div><span class="strength-sticker">SUPER<br>WOMAN!</span></div>
+    <div class="strength-copy"><span class="eyebrow">Chapter 05 · This is you</span><h2>Strong. Brave.<br><em>Unstoppable.</em></h2><p>You have handled so many roles, faced so many changes and kept moving forward with courage. You show up, you care, you love, you learn — and you do more than you probably give yourself credit for.</p><p>Never forget how capable you are. Keep smiling, keep dreaming and keep being your wonderful self. We are so proud of you. 💛</p><button class="primary" data-next>Continue… <span>→</span></button></div>
+  </section>
+
+  <section class="screen warning-page theme-dark" data-page="7">
+    <div class="warning-card"><div class="warning-icon">⚠️</div><span class="eyebrow">A very important announcement</span><h2>Are you sure<br>you want to proceed?</h2><p>The next section contains highly classified family photographs. Viewer discretion is advised. 😂</p><button class="primary" data-next>YES, I AM BRAVE <span>→</span></button><div class="tiny-note">There is absolutely no turning back. Probably.</div></div>
+  </section>
+
+  <section class="screen warning-page theme-dark" data-page="8">
+    <div class="warning-card"><div class="warning-icon scary">👀</div><span class="eyebrow">Final warning · Seriously</span><h2>Are you REALLY sure?</h2><p>Some pictures may cause uncontrollable laughter. Your dignity has been informed. Proceed at your own risk. 🤣</p><button class="primary danger" data-next>YES! SHOW ME THE EVIDENCE <span>→</span></button><div class="tiny-note">We tried to warn you. Don't say we didn't.</div></div>
+  </section>
+
+  <section class="screen funny-page theme-pink" data-page="9">
+    <div class="section-heading"><span class="eyebrow">Chapter 06 · The evidence folder</span><h2>Madam, explain these pictures! 😂</h2><p>Tap a photo for the full-size version. No complaints accepted.</p></div>
+    <div class="funny-grid">
+      <button class="funny-tile" data-lightbox><img src="images/19-funny-1.jpg" alt="Funny photo one" onerror="imageFallback(this,'Exhibit A')"><span>Exhibit A</span></button>
+      <button class="funny-tile" data-lightbox><img src="images/20-funny-2.jpg" alt="Funny photo two" onerror="imageFallback(this,'Exhibit B')"><span>Exhibit B</span></button>
+      <button class="funny-tile" data-lightbox><img src="images/21-funny-3.jpg" alt="Funny photo three" onerror="imageFallback(this,'Exhibit C')"><span>Exhibit C</span></button>
+      <button class="funny-tile" data-lightbox><img src="images/22-funny-4.jpg" alt="Funny photo four" onerror="imageFallback(this,'Exhibit D')"><span>Exhibit D</span></button>
+    </div>
+    <div class="funny-message"><h3>Okay, okay… one thing! 💗</h3><p>Even in the funniest picture, in the weirdest pose and with the most questionable expression, you're still absolutely great and beautiful. Don't blame me for showing you looking this gorgeous — blame your natural talent for being photogenic… even when you're not trying! 😂❤️</p><button class="primary" data-next>One last thing… <span>→</span></button></div>
+  </section>
+
+  <section class="screen finale theme-final" data-page="10">
+    <div class="finale-top"><span class="eyebrow">The end of this little book…</span><h2>But never the end<br>of our love for you.</h2></div>
+    <div class="final-collage">
+      <img src="images/01-cover.jpg" alt="Memory" onerror="imageFallback(this,'♡')">
+      <img src="images/05-college-2.jpg" alt="Memory" onerror="imageFallback(this,'✿')">
+      <img src="images/10-marriage-1.jpg" alt="Memory" onerror="imageFallback(this,'♡')">
+      <img src="images/14-mother-1.jpg" alt="Memory" onerror="imageFallback(this,'✦')">
+      <img src="images/18-strong.jpg" alt="Memory" onerror="imageFallback(this,'♡')">
+      <img src="images/20-funny-2.jpg" alt="Memory" onerror="imageFallback(this,'😂')">
+      <img src="images/07-before-2.jpg" alt="Memory" onerror="imageFallback(this,'✿')">
+      <img src="images/12-marriage-3.jpg" alt="Memory" onerror="imageFallback(this,'♡')">
+    </div>
+    <div class="final-message"><div class="heart">♥</div><h1>Happy Birthday,<br>my most beautiful Bajie!</h1><p>Strong in every way, brave through every chapter, kind beyond words and beautiful inside and out. May this year bring you all the happiness you deserve. Keep shining, keep laughing and keep being you. Love you always! 💖</p><button class="restart" id="restart">↻ Read our story again</button></div>
+    <div class="footer-hearts">♡　✦　♡　✿　♡</div>
+  </section>
+</main>
+
+<div class="nav-controls"><button id="prevBtn" aria-label="Previous page">← <span>Previous</span></button><div class="dots" id="dots"></div><button id="nextBtn" aria-label="Next page"><span>Next</span> →</button></div>
+
+
+<div class="lightbox" id="lightbox" aria-hidden="true" role="dialog" aria-modal="true">
+  <button class="close-lightbox" id="closeLightbox" aria-label="Close">×</button>
+  <article class="memory-popup">
+    <div class="popup-kicker">A little memory from your story</div>
+    <img id="lightboxImage" src="" alt="Selected memory">
+    <h2 id="popupTitle"></h2>
+    <p id="lightboxCaption"></p>
+    <div class="popup-nav">
+      <button id="popupPrev" type="button">← Previous</button>
+      <button id="popupNext" type="button">Next →</button>
+    </div>
+  </article>
+</div>
+<script src="script.js"></script>
+</body>
+</html>
